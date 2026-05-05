@@ -1,0 +1,31 @@
+﻿{% extends 'base.html' %}
+{% block title %}Prediction Result{% endblock %}
+{% block content %}
+<div class="content-card">
+  <h3 class="mb-3">Prediction Result</h3>
+  <h5>Risk Level: <span class="badge bg-{% if risk_level=='High' %}danger{% elif risk_level=='Medium' %}warning{% else %}success{% endif %}">{{ risk_level }}</span></h5>
+
+  <div class="row g-3 mt-2">
+    {% for item in top_results %}
+    <div class="col-md-4">
+      <div class="result-card">
+        <h6>{{ item.disease }}</h6>
+        <div class="progress mt-2">
+          <div class="progress-bar" role="progressbar" style="width: {{ (item.probability * 100)|round(1) }}%"></div>
+        </div>
+        <p class="mt-2 mb-0">Confidence: <strong>{{ (item.probability * 100)|round(2) }}%</strong></p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="row mt-4 g-3">
+    <div class="col-md-6"><div class="content-card h-100"><h6>Precautions</h6><ul>{% for x in recommendations.precautions %}<li>{{ x }}</li>{% endfor %}</ul></div></div>
+    <div class="col-md-6"><div class="content-card h-100"><h6>Diet Suggestions</h6><ul>{% for x in recommendations.diet %}<li>{{ x }}</li>{% endfor %}</ul></div></div>
+    <div class="col-md-6"><div class="content-card h-100"><h6>Exercise Tips</h6><ul>{% for x in recommendations.exercise %}<li>{{ x }}</li>{% endfor %}</ul></div></div>
+    <div class="col-md-6"><div class="content-card h-100"><h6>Doctor Consultation</h6><p>{{ recommendations.consult }}</p></div></div>
+  </div>
+
+  <div class="alert alert-warning mt-3 mb-0"><strong>Disclaimer:</strong> This output is not a replacement for professional medical diagnosis.</div>
+</div>
+{% endblock %}

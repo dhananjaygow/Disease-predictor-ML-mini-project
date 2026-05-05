@@ -1,0 +1,36 @@
+﻿{% extends 'base.html' %}
+{% block title %}Home | MediPredict AI{% endblock %}
+{% block content %}
+<section class="hero-card">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="badge bg-primary-subtle text-primary mb-3">AI Healthcare Intelligence</span>
+      <h1 class="display-5 fw-bold">Predict Disease Risk Early with Clinical-Grade ML Workflows</h1>
+      <p class="lead mt-3">Multi-disease prediction, smart symptom checking, confidence scoring, and personalized health suggestions in one secure platform.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('predictor.predictor_home') }}" class="btn btn-primary btn-lg">Start Prediction</a>
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-primary btn-lg">Open Dashboard</a>
+        {% else %}
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Create Account</a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg">Sign In</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="stats-grid">
+        <div class="metric-card"><h4>7+</h4><p>Disease models</p></div>
+        <div class="metric-card"><h4>Top-3</h4><p>Probabilistic outputs</p></div>
+        <div class="metric-card"><h4>SMOTE</h4><p>Class balancing</p></div>
+        <div class="metric-card"><h4>CV + Tuning</h4><p>Robust evaluation</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row mt-4 g-4">
+  <div class="col-md-4"><div class="glass-card"><i class="bi bi-shield-check"></i><h5>Secure Authentication</h5><p>Encrypted passwords, role-based admin access, and user-level prediction history.</p></div></div>
+  <div class="col-md-4"><div class="glass-card"><i class="bi bi-graph-up-arrow"></i><h5>Actionable Insights</h5><p>Risk classification, confidence scores, precautions, diet and exercise recommendations.</p></div></div>
+  <div class="col-md-4"><div class="glass-card"><i class="bi bi-phone"></i><h5>Mobile First</h5><p>Responsive medical dashboard UI with smooth transitions and dark/light theme toggle.</p></div></div>
+</section>
+{% endblock %}

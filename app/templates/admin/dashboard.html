@@ -1,0 +1,70 @@
+﻿{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-3"><div class="metric-card"><h4>{{ total_users }}</h4><p>Total Users</p></div></div>
+  <div class="col-md-3"><div class="metric-card"><h4>{{ total_predictions }}</h4><p>Total Predictions</p></div></div>
+  <div class="col-md-6"><div class="metric-card"><h4>{{ metrics.best_model if metrics else 'N/A' }}</h4><p>Current Best Model</p></div></div>
+</div>
+
+<div class="row mt-3 g-4">
+  <div class="col-lg-7">
+    <div class="content-card"><h5>Disease Trends</h5><canvas id="diseaseChart" height="130"></canvas></div>
+  </div>
+  <div class="col-lg-5">
+    <div class="content-card"><h5>Model Accuracy Report</h5>
+      {% if metrics %}
+      <ul>
+        <li>Accuracy: {{ metrics.accuracy }}</li>
+        <li>Precision: {{ metrics.precision }}</li>
+        <li>Recall: {{ metrics.recall }}</li>
+        <li>F1-Score: {{ metrics.f1 }}</li>
+        <li>ROC-AUC: {{ metrics.roc_auc }}</li>
+      </ul>
+      {% else %}<p class="text-muted">Run model training to view reports.</p>{% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="content-card mt-4">
+  <h5>Users</h5>
+  <div class="table-responsive">
+    <table class="table mt-2">
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.full_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.role }}</td>
+          <td>{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+          <td>
+            {% if u.id != current_user.id %}
+            <form method="post" action="{{ url_for('admin.toggle_role', user_id=u.id) }}">
+              <button class="btn btn-sm btn-outline-primary">Toggle Role</button>
+            </form>
+            {% else %}
+            <span class="text-muted small">Current User</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const diseaseCtx = document.getElementById('diseaseChart');
+if (diseaseCtx) {
+  new Chart(diseaseCtx, {
+    type: 'line',
+    data: {
+      labels: {{ disease_labels|safe }},
+      datasets: [{ label: 'Disease Count', data: {{ disease_values|safe }}, tension: 0.35, fill: true }]
+    }
+  });
+}
+</script>
+{% endblock %}

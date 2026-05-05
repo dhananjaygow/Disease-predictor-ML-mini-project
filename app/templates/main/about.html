@@ -1,0 +1,14 @@
+﻿{% extends 'base.html' %}
+{% block title %}About | MediPredict AI{% endblock %}
+{% block content %}
+<div class="content-card">
+  <h2>About the System</h2>
+  <p>MediPredict AI is a machine learning powered disease risk prediction system built with Flask, Scikit-learn, optional XGBoost/LightGBM support, and a modern healthcare dashboard interface.</p>
+  <ul>
+    <li>Multi-disease prediction for diabetes, heart, liver, kidney, parkinsons, breast cancer, and pneumonia risk categories.</li>
+    <li>Model selection pipeline with cross-validation, hyperparameter optimization, and class-imbalance handling using SMOTE.</li>
+    <li>Clinical recommendation assistant for early preventive action.</li>
+  </ul>
+  <p class="disclaimer">Disclaimer: This app is an educational decision-support tool and does not replace licensed medical diagnosis.</p>
+</div>
+{% endblock %}

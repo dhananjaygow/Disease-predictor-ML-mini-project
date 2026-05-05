@@ -1,0 +1,45 @@
+﻿{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-4"><div class="metric-card"><h4>{{ total_predictions }}</h4><p>Total Predictions</p></div></div>
+  <div class="col-md-4"><div class="metric-card"><h4>{{ (avg_confidence * 100)|round(2) }}%</h4><p>Average Confidence</p></div></div>
+  <div class="col-md-4"><div class="metric-card"><h4>{{ metrics.best_model if metrics else 'N/A' }}</h4><p>Best Model</p></div></div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-8">
+    <div class="content-card"><h5>Disease Trend</h5><canvas id="trendChart" height="120"></canvas></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="content-card"><h5>Model Metrics</h5>
+      {% if metrics %}
+      <ul class="mb-0">
+        <li>Accuracy: {{ metrics.accuracy }}</li>
+        <li>Precision: {{ metrics.precision }}</li>
+        <li>Recall: {{ metrics.recall }}</li>
+        <li>F1: {{ metrics.f1 }}</li>
+        <li>ROC-AUC: {{ metrics.roc_auc }}</li>
+      </ul>
+      {% else %}
+      <p class="text-muted mb-0">Train the model to load metrics.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const trendCtx = document.getElementById('trendChart');
+if (trendCtx) {
+  new Chart(trendCtx, {
+    type: 'bar',
+    data: {
+      labels: {{ trend_labels|safe }},
+      datasets: [{ label: 'Predictions', data: {{ trend_values|safe }}, borderWidth: 1 }]
+    },
+    options: { scales: { y: { beginAtZero: true } } }
+  });
+}
+</script>
+{% endblock %}
